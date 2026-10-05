@@ -1,0 +1,71 @@
+name: Research software verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements/core-dev.lock
+      - run: python -m pip install -r requirements/core-dev.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pip check
+      - run: python -m ruff check src tests scripts apps
+      - run: python -m ruff format --check src tests scripts apps
+      - run: python -m mypy src/vxn_ramnet
+      - run: python -m pytest -m "not vision" --cov=vxn_ramnet --cov-report=xml --junitxml=ci-pytest.xml
+      - run: python -m build
+      - run: python scripts/check_docs.py
+      - run: python scripts/verify_evidence.py evidence/notebook04 --allow-historical-source
+      - run: python scripts/verify_evidence.py evidence/synthetic --allow-historical-source
+      - run: vxn-ramnet evaluate --manifest benchmarks/manifests/notebook04.json --output ci-evidence/fixture --repeats 1 --warmups 0
+      - run: python scripts/verify_evidence.py ci-evidence/fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-evidence-python-${{ matrix.python-version }}
+          path: |
+            ci-evidence/
+            ci-pytest.xml
+            coverage.xml
+            dist/
+  optional-vision-ui:
+    runs-on: ubuntu-latest
+    env:
+      VISIONX_TEST_IMAGENET: "1"
+      TF_CPP_MIN_LOG_LEVEL: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements/vision-ui.lock
+      - uses: actions/cache@v4
+        with:
+          path: ~/.keras/models
+          key: keras-efficientnetb0-tf220-v1
+      - run: python -m pip install -r requirements/vision-ui.lock
+      - run: python -m pip install --no-deps -e .
+      - run: python -m pytest -m vision tests/vision --junitxml=vision-pytest.xml
+      - run: python -m pytest tests/integration/test_ui.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: optional-encoder-evidence
+          path: vision-pytest.xml

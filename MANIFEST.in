@@ -1,0 +1,13 @@
+include README.md LICENSE pyproject.toml CITATION.cff CHANGELOG.md CONTRIBUTING.md SECURITY.md ROADMAP.md
+recursive-include src *.py *.json py.typed
+recursive-include tests *.py *.npz *.json
+recursive-include benchmarks *.json *.md
+recursive-include configs *.yaml *.md
+recursive-include docs *.md *.json
+recursive-include research *.ipynb *.md
+recursive-include assets *.svg *.jpeg *.png *.pptx *.md
+recursive-include scripts *.py
+recursive-include requirements *.lock *.md
+recursive-include evidence *.json *.md *.csv *.xml *.log
+recursive-include .github *.yml
+global-exclude __pycache__ *.pyc *.pyo

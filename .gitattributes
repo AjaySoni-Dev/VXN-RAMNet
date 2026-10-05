@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.npz -text
+*.png -text
+*.jpeg -text
+*.jpg -text
+*.pptx -text
+assets/presentation/** -text
+evidence/** -text

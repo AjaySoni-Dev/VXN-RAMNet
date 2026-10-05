@@ -1,0 +1,2 @@
+[console_scripts]
+vxn-ramnet = vxn_ramnet.cli:main
