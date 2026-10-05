@@ -1,0 +1,236 @@
+{
+  "mode": "constrained_single_junction_backtracking",
+  "topology_limit": "one junction and two exploration-order branches",
+  "segment_policy": "disjoint",
+  "events": {
+    "first_junction_index": 25,
+    "turnaround_index": 51,
+    "return_junction_index": 76
+  },
+  "quality": {
+    "junction_score": 1.0,
+    "junction_confidence": "high",
+    "backtrack_score": 0.8752188086509705,
+    "backtrack_confidence": "high"
+  },
+  "segments": {
+    "common_path": [
+      [
+        0,
+        22
+      ]
+    ],
+    "junction": [
+      [
+        23,
+        27
+      ],
+      [
+        74,
+        78
+      ]
+    ],
+    "branch_a": [
+      [
+        28,
+        51
+      ]
+    ],
+    "backtrack": [
+      [
+        52,
+        73
+      ]
+    ],
+    "branch_b": [
+      [
+        79,
+        99
+      ]
+    ]
+  },
+  "component_counts": {
+    "common_path": 23,
+    "junction": 10,
+    "branch_a": 24,
+    "backtrack": 22,
+    "branch_b": 21
+  },
+  "top_junction_candidates": [
+    {
+      "first_index": 25,
+      "return_index": 76,
+      "raw_score": 1.0,
+      "same_order_score": 1.0,
+      "reverse_order_score": 0.1608787804841995,
+      "plausibility": 1.0,
+      "final_score": 1.0
+    },
+    {
+      "first_index": 26,
+      "return_index": 77,
+      "raw_score": 0.9999999880790711,
+      "same_order_score": 0.9999999880790711,
+      "reverse_order_score": 0.20261499285697937,
+      "plausibility": 1.0,
+      "final_score": 0.9999999880790711
+    },
+    {
+      "first_index": 24,
+      "return_index": 75,
+      "raw_score": 0.9999999642372132,
+      "same_order_score": 0.9999999642372132,
+      "reverse_order_score": 0.10228224843740463,
+      "plausibility": 1.0,
+      "final_score": 0.9999999642372132
+    },
+    {
+      "first_index": 31,
+      "return_index": 70,
+      "raw_score": 0.9999999403953552,
+      "same_order_score": 0.11273033171892166,
+      "reverse_order_score": 0.9999999403953552,
+      "plausibility": 1.0,
+      "final_score": 0.9999999403953552
+    },
+    {
+      "first_index": 32,
+      "return_index": 69,
+      "raw_score": 0.9999999046325684,
+      "same_order_score": 0.17204328663647175,
+      "reverse_order_score": 0.9999999046325684,
+      "plausibility": 1.0,
+      "final_score": 0.9999999046325684
+    },
+    {
+      "first_index": 34,
+      "return_index": 67,
+      "raw_score": 0.9999998927116394,
+      "same_order_score": 0.13086436167359353,
+      "reverse_order_score": 0.9999998927116394,
+      "plausibility": 1.0,
+      "final_score": 0.9999998927116394
+    },
+    {
+      "first_index": 35,
+      "return_index": 66,
+      "raw_score": 0.9999998927116394,
+      "same_order_score": 0.12534648925065994,
+      "reverse_order_score": 0.9999998927116394,
+      "plausibility": 1.0,
+      "final_score": 0.9999998927116394
+    },
+    {
+      "first_index": 33,
+      "return_index": 68,
+      "raw_score": 0.9999998688697815,
+      "same_order_score": 0.26671981662511823,
+      "reverse_order_score": 0.9999998688697815,
+      "plausibility": 1.0,
+      "final_score": 0.9999998688697815
+    },
+    {
+      "first_index": 23,
+      "return_index": 74,
+      "raw_score": 0.8231773152947426,
+      "same_order_score": 0.8231773152947426,
+      "reverse_order_score": 0.2967055022716522,
+      "plausibility": 1.0,
+      "final_score": 0.8231773152947426
+    },
+    {
+      "first_index": 27,
+      "return_index": 78,
+      "raw_score": 0.7845736637711525,
+      "same_order_score": 0.7845736637711525,
+      "reverse_order_score": 0.17537736296653747,
+      "plausibility": 1.0,
+      "final_score": 0.7845736637711525
+    }
+  ],
+  "top_turnaround_candidates": [
+    {
+      "index": 51,
+      "raw_score": 0.8752188086509705,
+      "balance": 0.9982352941176471,
+      "final_score": 0.8736743048709982,
+      "ratio": 0.5098039215686274
+    },
+    {
+      "index": 52,
+      "raw_score": 0.23636263608932495,
+      "balance": 0.9947058823529412,
+      "final_score": 0.2351113044864991,
+      "ratio": 0.5294117647058824
+    },
+    {
+      "index": 67,
+      "raw_score": 0.2238573580980301,
+      "balance": 0.941764705882353,
+      "final_score": 0.21082095900879186,
+      "ratio": 0.8235294117647058
+    },
+    {
+      "index": 33,
+      "raw_score": 0.21943604946136475,
+      "balance": 0.9382352941176471,
+      "final_score": 0.2058826464063981,
+      "ratio": 0.1568627450980392
+    },
+    {
+      "index": 65,
+      "raw_score": 0.18850316107273102,
+      "balance": 0.9488235294117647,
+      "final_score": 0.17885623459430303,
+      "ratio": 0.7843137254901961
+    },
+    {
+      "index": 36,
+      "raw_score": 0.18607187271118164,
+      "balance": 0.9488235294117647,
+      "final_score": 0.17654937099008,
+      "ratio": 0.21568627450980393
+    },
+    {
+      "index": 66,
+      "raw_score": 0.1691489815711975,
+      "balance": 0.9452941176470588,
+      "final_score": 0.15989553728524378,
+      "ratio": 0.803921568627451
+    },
+    {
+      "index": 34,
+      "raw_score": 0.16198520362377167,
+      "balance": 0.941764705882353,
+      "final_score": 0.15255194764803437,
+      "ratio": 0.17647058823529413
+    },
+    {
+      "index": 35,
+      "raw_score": 0.1573655605316162,
+      "balance": 0.9452941176470588,
+      "final_score": 0.14875673869076897,
+      "ratio": 0.19607843137254902
+    },
+    {
+      "index": 62,
+      "raw_score": 0.15485821664333344,
+      "balance": 0.9594117647058824,
+      "final_score": 0.1485727949089864,
+      "ratio": 0.7254901960784313
+    }
+  ],
+  "branch_label_note": "Branch names describe exploration order, not validated physical left/right direction.",
+  "encoder": {
+    "provenance": "No visual encoder. Unit-normalized Gaussian 64-dimensional vectors; flipped descriptors equal original descriptors."
+  },
+  "artifact_schema_version": "1.0.0",
+  "component_order": [
+    "common_path",
+    "junction",
+    "branch_a",
+    "backtrack",
+    "branch_b"
+  ],
+  "arrays_sha256": "851aafca958110798b2ebd7cab83c1252ec4a7e3978904c4b8f9c815d5e65f11"
+}

@@ -1,0 +1,55 @@
+F841 Local variable `schema` is assigned to but never used
+  --> src\vxn_ramnet\cli.py:17:5
+   |
+15 |     validate=sub.add_parser("validate-config",help="Validate and normalize a config without running")
+16 |     validate.add_argument("--config",required=True,type=Path)
+17 |     schema=sub.add_parser("print-config-schema",help="Print the current JSON schema")
+   |     ^^^^^^
+18 |     inspect=sub.add_parser("inspect-run",help="Print a concise run summary")
+19 |     inspect.add_argument("run_directory",type=Path)
+   |
+help: Remove assignment to unused variable `schema`
+
+F403 `from .exceptions import *` used; unable to detect undefined names
+ --> src\vxn_ramnet\core\__init__.py:2:1
+  |
+1 | from .enums import ComponentKind, DecisionKind, StageStatus
+2 | from .exceptions import *
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | from .types import BranchDecision, EncodedSequence, VideoMetadata
+  |
+
+F541 [*] f-string without any placeholders
+  --> src\vxn_ramnet\reporting\writers.py:19:264
+   |
+17 | …
+18 | …
+19 | …ext(summary['schema_version'])}`",f"- Mode: constrained single-junction/two-branch camera baseline",f"- Segment policy: `{markdown_te…
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+20 | …
+21 | …
+   |
+help: Remove extraneous `f` prefix
+   |
+18 |     graph=summary["route_memory"]
+   -     lines=["# VXN-RAMNet Run Report","","> Research prototype. Not a certified mobility or safety device and not a sole navigation source.","","## Run","",f"- Run ID: `{markdown_text(summary['run_id'])}`",f"- Schema: `{markdown_text(summary['schema_version'])}`",f"- Mode: constrained single-junction/two-branch camera baseline",f"- Segment policy: `{markdown_text(graph['segment_policy'])}`","","## Learned events","",f"- First junction frame: `{graph['events']['first_junction_index']}`",f"- Turnaround frame: `{graph['events']['turnaround_index']}`",f"- Return junction frame: `{graph['events']['return_junction_index']}`",f"- Junction confidence: `{markdown_text(graph['quality']['junction_confidence'])}`",f"- Backtrack confidence: `{markdown_text(graph['quality']['backtrack_confidence'])}`","","## Query decisions","","| Query | Decision | Branch | Confidence | A score | B score | Gap | Reason |","|---|---|---|---:|---:|---:|---:|---|"]
+19 +     lines=["# VXN-RAMNet Run Report","","> Research prototype. Not a certified mobility or safety device and not a sole navigation source.","","## Run","",f"- Run ID: `{markdown_text(summary['run_id'])}`",f"- Schema: `{markdown_text(summary['schema_version'])}`","- Mode: constrained single-junction/two-branch camera baseline",f"- Segment policy: `{markdown_text(graph['segment_policy'])}`","","## Learned events","",f"- First junction frame: `{graph['events']['first_junction_index']}`",f"- Turnaround frame: `{graph['events']['turnaround_index']}`",f"- Return junction frame: `{graph['events']['return_junction_index']}`",f"- Junction confidence: `{markdown_text(graph['quality']['junction_confidence'])}`",f"- Backtrack confidence: `{markdown_text(graph['quality']['backtrack_confidence'])}`","","## Query decisions","","| Query | Decision | Branch | Confidence | A score | B score | Gap | Reason |","|---|---|---|---:|---:|---:|---:|---|"]
+20 |     for row in summary["query_results"]:
+   |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> tests\integration\test_preflight_safety.py:1:21
+  |
+1 | from pathlib import Path
+  |                     ^^^^
+2 |
+3 | import pytest
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+  - from pathlib import Path
+1 |
+  |
+
+Found 4 errors.
+[*] 2 fixable with the `--fix` option (1 hidden fix can be enabled with the `--unsafe-fixes` option).

@@ -1,0 +1,42 @@
+{
+  "verified_at": "2026-10-03T10:14:12.410156+00:00",
+  "runtime_source_sha256": "f23d6ccc7037144191c9f78e44009f46a5b3786700b522bf9e084ecd4db0df99",
+  "migration": {
+    "synthetic_records": 504,
+    "notebook04_records": 12,
+    "original_records_reconstructed_byte_for_byte": 516,
+    "other_benchmark_artifacts_unchanged": 76,
+    "mismatches": []
+  },
+  "checks": {
+    "core_tests": {
+      "passed": 72,
+      "vision_tests_deselected": 2,
+      "coverage_percent": 85.91,
+      "coverage_threshold_percent": 80
+    },
+    "ruff_lint": "passed",
+    "ruff_format": {
+      "passed": true,
+      "files": 82
+    },
+    "mypy": {
+      "passed": true,
+      "source_files": 55
+    },
+    "documentation_links": {
+      "passed": true,
+      "local_references": 78,
+      "documents": 22
+    },
+    "retained_evidence_verification": "passed for both runs with explicit historical-source mode",
+    "fresh_cli_evaluation": "passed notebook04 with repeats=1, warmups=0; one bundle; strict current-source verification passed"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows",
+    "pytest": "9.1.1",
+    "test_temp_directories": "Inherited workspace permissions used for tmp_path fixtures because sandbox denies pytest private directory permissions. Test assertions and production code unchanged."
+  },
+  "preservation": "Retained run reports, environments, source identities, decisions, timings, sweeps, figures and memory files remain unchanged. Only diagnostic storage and corresponding checksum entries changed. Historical verification logs and distribution archives remain original release snapshots."
+}

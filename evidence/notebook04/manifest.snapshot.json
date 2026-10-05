@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "notebook04-regression",
+  "purpose": "regression",
+  "root": "..\\..",
+  "provenance": "Supplied historical Notebook 4 cached fixture. Raw recordings, independently annotated ground truth, acquisition session IDs and original model-weight hash were not supplied. Labels are regression expectations only.",
+  "encoder_provenance": "Supplied 1280-dimensional normalized original/flipped embeddings; historical core documents EfficientNetB0, but original weight provenance is incomplete.",
+  "learning": {
+    "id": "learning",
+    "path": "tests\\fixtures\\notebook04\\learning.npz",
+    "sha256": "7cddb74024f7b47649752ce7fc1bc66ec0e544ea39ffff9a5ba8b5e9ed98a07f",
+    "session_id": "unsupplied-learning",
+    "split": "regression",
+    "expected_label": null
+  },
+  "queries": [
+    {
+      "id": "query_route_1",
+      "path": "tests\\fixtures\\notebook04\\query_route_1.npz",
+      "sha256": "09add1ed0f028327a107c42acc1f96c2720ada4539f455c0c120a19746fa9222",
+      "session_id": "unsupplied-query_route_1",
+      "split": "regression",
+      "expected_label": "BRANCH_B"
+    },
+    {
+      "id": "query_route_2",
+      "path": "tests\\fixtures\\notebook04\\query_route_2.npz",
+      "sha256": "b5cedd50f3659fb439e1986a686559c906fd0810aa4addae745f943b30c4ca5a",
+      "session_id": "unsupplied-query_route_2",
+      "split": "regression",
+      "expected_label": "BRANCH_A"
+    }
+  ],
+  "expected_events": {
+    "first_junction_index": 60,
+    "turnaround_index": 134,
+    "return_junction_index": 193,
+    "provenance": "Inherited expected.json regression anchors; not newly annotated events"
+  },
+  "detection": {
+    "first_junction_search": [
+      0.12,
+      0.48
+    ],
+    "return_junction_search": [
+      0.48,
+      0.86
+    ],
+    "junction_window": 5,
+    "junction_memory_radius": 6,
+    "min_junction_gap_ratio": 0.18,
+    "expected_first_junction_ratio": 0.35,
+    "expected_return_junction_ratio": 0.68,
+    "plausibility_weight": 0.2,
+    "good_junction_score": 0.7,
+    "acceptable_junction_score": 0.56,
+    "good_backtrack_score": 0.56,
+    "acceptable_backtrack_score": 0.42,
+    "reverse_sample_count": 28,
+    "self_similarity_chunk_size": 512,
+    "segment_policy": "disjoint"
+  },
+  "maximum_total_embedding_bytes": 512000000
+}

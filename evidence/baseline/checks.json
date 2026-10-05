@@ -1,0 +1,42 @@
+[
+  {
+    "check": "ruff",
+    "command": [
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts",
+      "apps"
+    ],
+    "returncode": 1
+  },
+  {
+    "check": "mypy",
+    "command": [
+      "-m",
+      "mypy",
+      "src/vxn_ramnet"
+    ],
+    "returncode": 2
+  },
+  {
+    "check": "pytest-coverage",
+    "command": [
+      "-m",
+      "pytest",
+      "--cov=vxn_ramnet",
+      "--cov-report=term-missing",
+      "--cov-report=xml:C:\\Users\\progr\\OneDrive\\Desktop\\SIH-VisionX\\analysis\\baseline\\coverage.xml"
+    ],
+    "returncode": 0
+  },
+  {
+    "check": "website-links",
+    "command": [
+      "scripts/check.mjs"
+    ],
+    "returncode": 0
+  }
+]

@@ -1,0 +1,236 @@
+{
+  "mode": "constrained_single_junction_backtracking",
+  "topology_limit": "one junction and two exploration-order branches",
+  "segment_policy": "legacy_overlap",
+  "events": {
+    "first_junction_index": 60,
+    "turnaround_index": 134,
+    "return_junction_index": 193
+  },
+  "quality": {
+    "junction_score": 0.8197002139958468,
+    "junction_confidence": "high",
+    "backtrack_score": 0.70311439037323,
+    "backtrack_confidence": "high"
+  },
+  "segments": {
+    "common_path": [
+      [
+        0,
+        60
+      ]
+    ],
+    "junction": [
+      [
+        54,
+        66
+      ],
+      [
+        187,
+        199
+      ]
+    ],
+    "branch_a": [
+      [
+        61,
+        134
+      ]
+    ],
+    "backtrack": [
+      [
+        135,
+        193
+      ]
+    ],
+    "branch_b": [
+      [
+        194,
+        269
+      ]
+    ]
+  },
+  "component_counts": {
+    "common_path": 61,
+    "junction": 26,
+    "branch_a": 74,
+    "backtrack": 59,
+    "branch_b": 76
+  },
+  "top_junction_candidates": [
+    {
+      "first_index": 60,
+      "return_index": 193,
+      "raw_score": 0.8197002139958468,
+      "same_order_score": 0.8197002139958468,
+      "reverse_order_score": 0.8077875104817477,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.7930447774073893
+    },
+    {
+      "first_index": 59,
+      "return_index": 192,
+      "raw_score": 0.8185552087697116,
+      "same_order_score": 0.8185552087697116,
+      "reverse_order_score": 0.8071267171339556,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.7919370060549039
+    },
+    {
+      "first_index": 60,
+      "return_index": 192,
+      "raw_score": 0.8176855336536061,
+      "same_order_score": 0.8176855336536061,
+      "reverse_order_score": 0.8064011497931047,
+      "plausibility": 0.9682222222222222,
+      "final_score": 0.7917013044730581
+    },
+    {
+      "first_index": 59,
+      "return_index": 191,
+      "raw_score": 0.8174024657769636,
+      "same_order_score": 0.8174024657769636,
+      "reverse_order_score": 0.8099001862786033,
+      "plausibility": 0.9682222222222223,
+      "final_score": 0.7914272318644957
+    },
+    {
+      "first_index": 61,
+      "return_index": 193,
+      "raw_score": 0.8172194903547113,
+      "same_order_score": 0.8172194903547113,
+      "reverse_order_score": 0.8066748597405173,
+      "plausibility": 0.9682222222222222,
+      "final_score": 0.7912500709945505
+    },
+    {
+      "first_index": 61,
+      "return_index": 194,
+      "raw_score": 0.817787999456579,
+      "same_order_score": 0.817787999456579,
+      "reverse_order_score": 0.8034067262302745,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.791194745252028
+    },
+    {
+      "first_index": 61,
+      "return_index": 191,
+      "raw_score": 0.8147694522684271,
+      "same_order_score": 0.8147694522684271,
+      "reverse_order_score": 0.8071833036162637,
+      "plausibility": 0.9697037037037037,
+      "final_score": 0.7900849555293318
+    },
+    {
+      "first_index": 59,
+      "return_index": 193,
+      "raw_score": 0.8170779726722024,
+      "same_order_score": 0.8170779726722024,
+      "reverse_order_score": 0.8080939000303095,
+      "plausibility": 0.9667407407407408,
+      "final_score": 0.7899025645440677
+    },
+    {
+      "first_index": 58,
+      "return_index": 191,
+      "raw_score": 0.8161797198382291,
+      "same_order_score": 0.8161797198382291,
+      "reverse_order_score": 0.8097234801812605,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.7896387645042304
+    },
+    {
+      "first_index": 60,
+      "return_index": 191,
+      "raw_score": 0.8147083575075323,
+      "same_order_score": 0.8147083575075323,
+      "reverse_order_score": 0.8062921979210593,
+      "plausibility": 0.968962962962963,
+      "final_score": 0.7894222240411874
+    }
+  ],
+  "top_turnaround_candidates": [
+    {
+      "index": 134,
+      "raw_score": 0.70311439037323,
+      "balance": 0.9898496240601504,
+      "final_score": 0.6959775149822236,
+      "ratio": 0.556390977443609
+    },
+    {
+      "index": 132,
+      "raw_score": 0.6929267644882202,
+      "balance": 0.9925563909774436,
+      "final_score": 0.6877688885721049,
+      "ratio": 0.5413533834586466
+    },
+    {
+      "index": 133,
+      "raw_score": 0.6934999227523804,
+      "balance": 0.991203007518797,
+      "final_score": 0.6873992091462128,
+      "ratio": 0.5488721804511278
+    },
+    {
+      "index": 138,
+      "raw_score": 0.6978033185005188,
+      "balance": 0.9844360902255639,
+      "final_score": 0.6869427706110747,
+      "ratio": 0.5864661654135338
+    },
+    {
+      "index": 137,
+      "raw_score": 0.6962024569511414,
+      "balance": 0.9857894736842105,
+      "final_score": 0.6863090536155199,
+      "ratio": 0.5789473684210527
+    },
+    {
+      "index": 131,
+      "raw_score": 0.6904116868972778,
+      "balance": 0.9939097744360902,
+      "final_score": 0.6862069239921139,
+      "ratio": 0.5338345864661654
+    },
+    {
+      "index": 139,
+      "raw_score": 0.6957255601882935,
+      "balance": 0.9830827067669173,
+      "final_score": 0.6839557668768373,
+      "ratio": 0.5939849624060151
+    },
+    {
+      "index": 135,
+      "raw_score": 0.6914182901382446,
+      "balance": 0.9884962406015038,
+      "final_score": 0.6834643804847746,
+      "ratio": 0.5639097744360902
+    },
+    {
+      "index": 136,
+      "raw_score": 0.6896131634712219,
+      "balance": 0.9871428571428571,
+      "final_score": 0.6807467085123062,
+      "ratio": 0.5714285714285714
+    },
+    {
+      "index": 128,
+      "raw_score": 0.6807523965835571,
+      "balance": 0.9979699248120301,
+      "final_score": 0.6793704180341018,
+      "ratio": 0.5112781954887218
+    }
+  ],
+  "branch_label_note": "Branch names describe exploration order, not validated physical left/right direction.",
+  "encoder": {
+    "provenance": "Supplied 1280-dimensional normalized original/flipped embeddings; historical core documents EfficientNetB0, but original weight provenance is incomplete."
+  },
+  "artifact_schema_version": "1.0.0",
+  "component_order": [
+    "common_path",
+    "junction",
+    "branch_a",
+    "backtrack",
+    "branch_b"
+  ],
+  "arrays_sha256": "9bfd8a91592689bccd36eba2cf4b37500932c38a564a37d44b14d82e159ca564"
+}

@@ -1,0 +1,236 @@
+{
+  "mode": "constrained_single_junction_backtracking",
+  "topology_limit": "one junction and two exploration-order branches",
+  "segment_policy": "disjoint",
+  "events": {
+    "first_junction_index": 60,
+    "turnaround_index": 134,
+    "return_junction_index": 191
+  },
+  "quality": {
+    "junction_score": 0.8059956377202814,
+    "junction_confidence": "high",
+    "backtrack_score": 0.6751691699028015,
+    "backtrack_confidence": "high"
+  },
+  "segments": {
+    "common_path": [
+      [
+        0,
+        53
+      ]
+    ],
+    "junction": [
+      [
+        54,
+        66
+      ],
+      [
+        185,
+        197
+      ]
+    ],
+    "branch_a": [
+      [
+        67,
+        134
+      ]
+    ],
+    "backtrack": [
+      [
+        135,
+        184
+      ]
+    ],
+    "branch_b": [
+      [
+        198,
+        269
+      ]
+    ]
+  },
+  "component_counts": {
+    "common_path": 54,
+    "junction": 26,
+    "branch_a": 68,
+    "backtrack": 50,
+    "branch_b": 72
+  },
+  "top_junction_candidates": [
+    {
+      "first_index": 60,
+      "return_index": 191,
+      "raw_score": 0.8059956377202814,
+      "same_order_score": 0.8059956377202814,
+      "reverse_order_score": 0.8004383390600031,
+      "plausibility": 0.968962962962963,
+      "final_score": 0.7809799212606667
+    },
+    {
+      "first_index": 59,
+      "return_index": 191,
+      "raw_score": 0.8064773407849398,
+      "same_order_score": 0.8064773407849398,
+      "reverse_order_score": 0.8023420572280884,
+      "plausibility": 0.9682222222222223,
+      "final_score": 0.7808492830666629
+    },
+    {
+      "first_index": 60,
+      "return_index": 193,
+      "raw_score": 0.8065564849159934,
+      "same_order_score": 0.8065564849159934,
+      "reverse_order_score": 0.8023901906880465,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.7803284629250214
+    },
+    {
+      "first_index": 61,
+      "return_index": 193,
+      "raw_score": 0.8054300492460077,
+      "same_order_score": 0.8054300492460077,
+      "reverse_order_score": 0.8005879738114097,
+      "plausibility": 0.9682222222222222,
+      "final_score": 0.7798352721255234
+    },
+    {
+      "first_index": 59,
+      "return_index": 190,
+      "raw_score": 0.804499929601496,
+      "same_order_score": 0.804499929601496,
+      "reverse_order_score": 0.7958958636630665,
+      "plausibility": 0.968962962962963,
+      "final_score": 0.7795306354901607
+    },
+    {
+      "first_index": 60,
+      "return_index": 192,
+      "raw_score": 0.8051084605130282,
+      "same_order_score": 0.8051084605130282,
+      "reverse_order_score": 0.8012758005749095,
+      "plausibility": 0.9682222222222222,
+      "final_score": 0.7795239027678365
+    },
+    {
+      "first_index": 59,
+      "return_index": 193,
+      "raw_score": 0.8059310642155734,
+      "same_order_score": 0.8059310642155734,
+      "reverse_order_score": 0.8029685508121144,
+      "plausibility": 0.9667407407407408,
+      "final_score": 0.7791263940057369
+    },
+    {
+      "first_index": 59,
+      "return_index": 192,
+      "raw_score": 0.8051002730022777,
+      "same_order_score": 0.8051002730022777,
+      "reverse_order_score": 0.8013697916811163,
+      "plausibility": 0.9674814814814815,
+      "final_score": 0.7789196048653888
+    },
+    {
+      "first_index": 61,
+      "return_index": 192,
+      "raw_score": 0.8037459416822954,
+      "same_order_score": 0.8037459416822954,
+      "reverse_order_score": 0.8019427386197177,
+      "plausibility": 0.9689629629629629,
+      "final_score": 0.7788000491219338
+    },
+    {
+      "first_index": 61,
+      "return_index": 191,
+      "raw_score": 0.8029710650444031,
+      "same_order_score": 0.8029710650444031,
+      "reverse_order_score": 0.8020579543980685,
+      "plausibility": 0.9697037037037037,
+      "final_score": 0.7786440157404653
+    }
+  ],
+  "top_turnaround_candidates": [
+    {
+      "index": 134,
+      "raw_score": 0.6751691699028015,
+      "balance": 0.9883206106870229,
+      "final_score": 0.6672836063153871,
+      "ratio": 0.5648854961832062
+    },
+    {
+      "index": 137,
+      "raw_score": 0.6774900555610657,
+      "balance": 0.9841984732824427,
+      "final_score": 0.6667846783472381,
+      "ratio": 0.5877862595419847
+    },
+    {
+      "index": 139,
+      "raw_score": 0.6785346269607544,
+      "balance": 0.9814503816793894,
+      "final_score": 0.6659480686133145,
+      "ratio": 0.6030534351145038
+    },
+    {
+      "index": 132,
+      "raw_score": 0.6714120507240295,
+      "balance": 0.9910687022900764,
+      "final_score": 0.6654154698129829,
+      "ratio": 0.549618320610687
+    },
+    {
+      "index": 138,
+      "raw_score": 0.6751103401184082,
+      "balance": 0.982824427480916,
+      "final_score": 0.663514933513321,
+      "ratio": 0.5954198473282443
+    },
+    {
+      "index": 135,
+      "raw_score": 0.6720033288002014,
+      "balance": 0.9869465648854961,
+      "final_score": 0.6632313769509773,
+      "ratio": 0.5725190839694656
+    },
+    {
+      "index": 136,
+      "raw_score": 0.6726050972938538,
+      "balance": 0.9855725190839695,
+      "final_score": 0.6629011000886218,
+      "ratio": 0.5801526717557252
+    },
+    {
+      "index": 126,
+      "raw_score": 0.6630430221557617,
+      "balance": 0.9993129770992366,
+      "final_score": 0.6625874964153493,
+      "ratio": 0.5038167938931297
+    },
+    {
+      "index": 133,
+      "raw_score": 0.6688292622566223,
+      "balance": 0.9896946564885496,
+      "final_score": 0.6619367469585579,
+      "ratio": 0.5572519083969466
+    },
+    {
+      "index": 130,
+      "raw_score": 0.6647008657455444,
+      "balance": 0.9938167938931298,
+      "final_score": 0.6605908832932247,
+      "ratio": 0.5343511450381679
+    }
+  ],
+  "branch_label_note": "Branch names describe exploration order, not validated physical left/right direction.",
+  "encoder": {
+    "provenance": "Supplied 1280-dimensional normalized original/flipped embeddings; historical core documents EfficientNetB0, but original weight provenance is incomplete."
+  },
+  "artifact_schema_version": "1.0.0",
+  "component_order": [
+    "common_path",
+    "junction",
+    "branch_a",
+    "backtrack",
+    "branch_b"
+  ],
+  "arrays_sha256": "23d6f8f325aaf2cf95e7a22c172bd1f7b163d65366ccddba72685494535a3bba"
+}
