@@ -1,82 +1,316 @@
-# VXN-RAMNet 0.4.0
+<h1 align="center">VXN-RAMNet</h1>
 
-**VisionX Routine Adaptive Memory Network** is an implemented offline visual route-memory research core. One structured teaching journey becomes a memory of common path, junction, Branch A, backtrack and Branch B. Completed query videos receive a known branch, uncertainty or unknown-route result.
+<p align="center">
+  <strong>VisionX Routine Adaptive Memory Network</strong><br>
+  An offline camera-based visual route-memory research core for a constrained backtracking and branch-recognition experiment.
+</p>
 
-**For SIH judges:** [presentation claim register](docs/claim-evidence-matrix.md) → [shared implementation](src/vxn_ramnet/recognition.py) → [tests](tests/) → [executed numeric evidence](evidence/README.md) → [reproduction guide](docs/reproduction.md).
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-research%20prototype-blue">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.4.0-purple">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11%20%7C%203.12-green">
+  <img alt="Vision" src="https://img.shields.io/badge/vision-OpenCV%20%2B%20EfficientNet-orange">
+  <img alt="Coverage" src="https://img.shields.io/badge/coverage%20gate-80%25-success">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-lightgrey">
+</p>
 
-## Current scope
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#what-this-repo-contains">Contents</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#evaluation">Evaluation</a> ·
+  <a href="#reproduction">Reproduction</a>
+</p>
 
-| Layer | What exists | Evidence boundary |
-|---|---|---|
-| VXN-RAMNet in this repository | Local Python video pipeline, frozen EfficientNetB0 adapter, constrained component memory, multi-window branch evidence, CLI, local Streamlit UI, validated artifacts and executable evaluation | Implemented and software-tested; experimental route heuristics and uncalibrated thresholds |
-| Current VisionX hardware/app test | The supplied presentation reports Pi Zero 2 W + camera + VL53L0X → Pi hotspot → Java/XML Android → YOLOv8s → TTS/headphones, tested by the team for up to approximately one hour | Team-reported current object-detection test; Pi/app source, device/session and resource logs were not supplied here |
-| VisionX route integration | VXN on Android is in progress according to the presentation | Causal live route inference, physical turn timing, validated mobile parity, IMU fusion and full route/proximity/fault policy remain unvalidated |
+---
 
-Branch A/B identify exploration order. They do not establish physical left/right or route guidance. The core uses no GPS input or installed route markers, but prior enrollment is required. It is a fixed one-junction/two-branch experiment, not an arbitrary graph planner or a certified mobility aid.
+## Overview
 
-## Reproduce the cached core first
+**VXN-RAMNet** is the implemented offline research core behind the VisionX route-memory concept.
 
-Use Python 3.11 or 3.12, from this repository root:
+A structured teaching journey is converted into a compact visual memory containing the common path, junction, first branch, turnaround/backtrack region, and second branch. A completed query video is then compared against that memory and can produce:
 
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements/core-dev.lock
-python -m pip install --no-deps -e .
-python -m pytest -m "not vision" --cov=vxn_ramnet
-vxn-ramnet evaluate --manifest benchmarks/manifests/notebook04.json --output evidence/reproduced-notebook04 --repeats 5 --warmups 1
+- a known branch result;
+- an uncertainty/abstention result; or
+- an unknown-route result.
+
+The key boundary is important:
+
+> VXN-RAMNet is a constrained visual route-memory experiment, not an arbitrary route planner and not a certified mobility aid.
+
+It uses no GPS input or installed route markers, but prior route enrollment is required.
+
+---
+
+## What This Repo Contains
+
+| Area | What is included |
+|---|---|
+| Core package | Installable Python package under `src/vxn_ramnet`. |
+| Video processing | Input validation, frame sampling, descriptor generation, and artifact handling. |
+| Visual encoder path | Optional TensorFlow/EfficientNet route plus cached/vector evaluation paths. |
+| Route-memory model | Structured components for common path, junction, branches, turnaround, and backtracking experiment logic. |
+| Recognition | Multi-window comparison, original/flipped evidence, branch scoring, uncertainty, and unknown-route handling. |
+| CLI | `vxn-ramnet` command-line entrypoint. |
+| Streamlit UI | Optional local user interface for research/demo workflows. |
+| Schemas/config | Pydantic/JSON-schema-backed contracts and configuration validation. |
+| Artifacts | Checksums, manifests, resumable outputs, reports, and evidence records. |
+| Evaluation | Multiple baseline/comparison methods, explicit denominators, error/coverage metrics, timing, and stress cases. |
+| Tests/CI | Unit, integration, regression, typing, linting, package build, and coverage gate configuration. |
+| Documentation | Current architecture, target VisionX boundaries, reproduction, benchmark methodology, evidence-storage, and claim traceability. |
+
+---
+
+## Features
+
+| Area | Current Implementation |
+|---|---|
+| Offline route memory | Build and query a learned visual route representation from completed videos. |
+| Deterministic sampling | Frame selection preserves source indices and nominal timing information. |
+| Descriptor pipeline | Visual descriptors can be generated with the optional frozen EfficientNet path or loaded from validated artifacts. |
+| Structured memory | The route is represented as constrained components rather than one undifferentiated embedding pool. |
+| Multi-window recognition | Query evidence is compared across windows/components instead of relying only on a global centroid. |
+| Flip-aware evidence | Original and horizontally flipped query descriptors are supported in the recognition path. |
+| Abstention | The system can return uncertain/unknown rather than forcing a branch label. |
+| Artifact validation | Configs, descriptors, dimensions, labels, JSON/NPZ pairing, and checksums are validated. |
+| Resume integrity | Cache reuse is bound to source/input/model/dependency/config identity so stale or corrupt evidence cannot silently authorize reuse. |
+| Encoder provenance | Loaded encoder weights can be hashed and parity checked. |
+| Evaluation baselines | Reference recomputation, disjoint windows, legacy variants, centroid, nearest-neighbor, DTW-style comparisons, and fixed-label baselines are included. |
+| Reproducible evidence | Reports include denominators, coverage, accepted-error metrics, known-class macro F1, unknown rejection metrics where defined, event error, and repeated timings. |
+
+---
+
+## User / Research Flow
+
+### Enrollment
+
+```text
+Completed teaching video
+  ↓
+Validate input
+  ↓
+Sample frames deterministically
+  ↓
+Generate / load visual descriptors
+  ↓
+Infer constrained revisit / turnaround structure
+  ↓
+Build versioned route memory
 ```
 
-This needs no TensorFlow, raw videos, model download, phone or wearable. Use a fresh output directory. The complete commands for vector stress cases, optional real encoder/UI and your own completed videos are in [reproduction.md](docs/reproduction.md).
+### Recognition
 
-## Executed evidence and its limits
+```text
+Completed query video
+  ↓
+Validate + sample
+  ↓
+Generate original / flipped descriptors
+  ↓
+Compute window-to-component evidence
+  ↓
+Aggregate branch evidence
+  ↓
+Known / uncertain / unknown
+  ↓
+Write versioned report + diagnostics
+```
 
-- [Historical cached fixture](evidence/notebook04/report.md): 270 enrollment descriptors, two 120-descriptor queries, 1,280 dimensions. Expected event indices 60 / 134 / 193 and historical branch labels come from the supplied regression file. Original video/session/weight provenance and independent annotations are incomplete.
-- [Generated vector stress cases](evidence/synthetic/report.md): 84 simulated queries covering known, unknown and ambiguous vectors, 64 dimensions. These test mechanisms rather than physical camera-route generalization.
-- [Verification record](evidence/verification/checks.json): actual test, coverage, lint, format, typing, dependency and package-build results. No CI-hosted success is claimed merely because a workflow is configured.
-
-The evaluator runs eleven methods: VXN default, reference window recomputation, disjoint best-window, legacy overlap/best, original-only, no temporal prior, fixed-A, global centroid, last-frame nearest neighbor, mean nearest neighbor and DTW suffix. Reports include explicit denominators, accepted errors with coverage, known macro F1 counting abstentions, unknown ranking/false acceptance where defined, event errors and raw repeated timings. Null denotes undefined or unavailable evidence.
-
-These results are diagnostics, not a representative held-out accuracy study or proof of superiority. Capture, decoding, EfficientNet inference, Android, Wi-Fi and speech are excluded from cached-classifier timings. The measured host is recorded; desktop/emulated x64 timings do not transfer to mobile. See [results](docs/benchmark-results.md) and [evaluation methodology](docs/evaluation-plan.md).
+---
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  V[Completed learning video] --> F[Validate and sample]
-  F --> E[Frozen EfficientNetB0 descriptors]
-  E --> L[Constrained revisit and turnaround inference]
-  L --> M[Five-component route memory]
-  Q[Completed query video] --> QE[Original and flipped descriptors]
-  QE --> R[Window-to-component evidence]
+  V["Completed learning video"] --> F["Validate + sample"]
+  F --> E["Frozen EfficientNetB0 descriptors"]
+  E --> L["Constrained revisit / turnaround inference"]
+  L --> M["Five-component route memory"]
+
+  Q["Completed query video"] --> QE["Original + flipped descriptors"]
+  QE --> R["Window-to-component evidence"]
   M --> R
-  R --> D[Known / Uncertain / Unknown]
-  D --> A[Versioned reports and evidence]
+
+  R --> D["Known / Uncertain / Unknown"]
+  D --> A["Versioned reports + evidence"]
 ```
 
-[Current core architecture](docs/architecture/current-camera-baseline.md) explains the actual equations and modules. [VisionX system boundaries](docs/architecture/target-visionx-system.md) and the [supplied architecture SVG](assets/presentation/VisionX_02_System_Architecture.svg) distinguish the team-reported detection path from offline route research and future integration.
+The package deliberately separates:
 
-## Engineering changes
+- **software correctness** of the pipeline and artifact contracts;
+- **experimental route heuristics**;
+- **scientific validity** of the route-recognition method;
+- **future VisionX wearable integration**.
 
-- Shared pure learning/recognition API is used by both pipeline and evaluator.
-- Benchmark window diagnostics use one lossless, indexed JSON file per run instead of hundreds of query files; see [evidence storage and verification](docs/evidence-storage.md).
-- Configurations, descriptors, JSON/NPZ, memory dimensions/labels and paired checksums are validated; bad data fails explicitly.
-- Resume binds source, input/model/dependency identity and meaningful configuration. Changed or corrupt evidence cannot silently authorize cache reuse; recomputation invalidates downstream stages.
-- Sampling retains source indices and nominal times, uses a strict saved-frame ratio, and validates inputs/model before managed replacement.
-- Actual loaded encoder weights are hashed. Keras ImageNet/local-weight preprocessing parity is protected by a real inference test.
-- Core dependencies and optional vision/UI dependencies have separate exact locks. CI enforces coverage, lint, formatting, typing, evaluation integrity and package builds.
+---
 
-The local UI is isolated research software, not an authenticated hosted service. The website is a separate static Vercel package; this Python package does not run on Vercel.
+## Current Scope
 
-## Scientific and operational limitations
+| Layer | Status | Boundary |
+|---|---|---|
+| Offline Python video pipeline | Implemented | Works on completed video / descriptor inputs. |
+| Constrained route-memory model | Implemented research logic | Fixed experiment structure; not arbitrary graph navigation. |
+| Uncertainty/abstention | Implemented experimental logic | Thresholds are not calibrated safety probabilities. |
+| CLI / optional Streamlit | Implemented | Local research/demo interfaces. |
+| Cached/vector evaluation | Implemented | Diagnostic/reproducibility evidence. |
+| Real encoder path | Optional implementation | Requires compatible TensorFlow environment. |
+| Live mobile route guidance | Not established | Outside current validated core. |
+| IMU / ultrasonic sensor fusion | Proposed target | Not part of the implemented baseline. |
+| Certified assistive navigation | Not claimed | Requires extensive safety/field validation. |
 
-Temporal priors and fixed query windows assume a constrained journey. Flipping can lose directional evidence. Full self-similarity remains quadratic. BACKTRACK is stored but excluded from query scoring. A low-quality inferred graph withholds acceptance, but that engineering guard is not calibrated safety confidence.
+---
 
-No representative physical route dataset, calibrated probability, causal decision-delay result, mobile route runtime, general graph navigation, live left/right instruction, collision avoidance, user trial, validated price or environmental benefit is supplied. No source code or performance from external research is silently attributed to VisionX.
+## Evaluation
 
-Historical notebooks preserve experimental evolution and have no saved outputs. Notebook 2 re-tests newly inserted frames and demonstrates memorization mechanics, not independent generalization. The original research/images/PPT remain labeled source material; current status and execution evidence take precedence.
+The evaluator compares multiple methods rather than reporting one isolated score.
 
-## Project identity and license
+Representative method families include:
 
-VisionX · Team Synexis CU-UP · SIH26215 · Team ID 190125, as supplied in the presentation. Release prepared on 1 October 2026 (IST), using the supplied 30 September presentation account. MIT software license retained. Cite the exact release/source SHA and dataset/configuration through [CITATION.cff](CITATION.cff). The [upstream repository](https://github.com/AjaySoniDev/VXN-RAMNet) is not automatically changed by this ZIP delivery.
+- VXN default;
+- reference window recomputation;
+- disjoint best-window;
+- legacy overlap/best;
+- original-only;
+- no temporal prior;
+- fixed-label baselines;
+- global centroid;
+- last-frame nearest neighbor;
+- mean nearest neighbor;
+- DTW-style suffix comparison.
+
+Reports are designed to include:
+
+- explicit denominators;
+- accepted error conditioned on coverage;
+- known-class macro F1 with abstentions accounted for;
+- unknown ranking / false acceptance where defined;
+- event-location errors;
+- repeated timing measurements;
+- `null` when a metric is undefined or unsupported.
+
+### Scientific Boundary
+
+These results are **diagnostic research evidence**, not proof of representative held-out navigation accuracy.
+
+A stronger scientific validation would require:
+
+- independent routes/sessions;
+- leakage-controlled train/validation/test separation;
+- independent event/junction annotations;
+- calibration/abstention analysis;
+- false-guidance analysis;
+- device-level latency;
+- environmental diversity;
+- field trials.
+
+---
+
+## Structure
+
+```text
+VXN-RAMNet/
+├── src/
+│   └── vxn_ramnet/
+│       ├── schemas/
+│       └── ...
+├── tests/
+├── benchmarks/
+│   └── manifests/
+├── evidence/
+├── docs/
+│   ├── architecture/
+│   ├── reproduction.md
+│   ├── benchmark-results.md
+│   ├── evaluation-plan.md
+│   └── evidence-storage.md
+├── requirements/
+├── pyproject.toml
+├── README.md
+└── LICENSE
+```
+
+---
+
+## Reproduction
+
+Python 3.11 or 3.12:
+
+```bash
+python -m venv .venv
+
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+
+python -m pip install -r requirements/core-dev.lock
+python -m pip install --no-deps -e .
+```
+
+Run the cached core test/evaluation path:
+
+```bash
+python -m pytest -m "not vision" --cov=vxn_ramnet
+
+vxn-ramnet evaluate \
+  --manifest benchmarks/manifests/notebook04.json \
+  --output evidence/reproduced-notebook04 \
+  --repeats 5 \
+  --warmups 1
+```
+
+This cached path does not require TensorFlow, raw videos, model downloads, a phone, or wearable hardware.
+
+---
+
+## Development Quality Gates
+
+The package configuration defines:
+
+- Python 3.11/3.12 support;
+- `pytest`;
+- branch coverage;
+- **80% coverage gate**;
+- `ruff`;
+- `mypy`;
+- package build metadata;
+- optional `vision`, `ui`, `research`, and `dev` dependency groups.
+
+A configured test/CI suite demonstrates software-engineering discipline. It does not automatically prove the research method is scientifically valid.
+
+---
+
+## VisionX Relationship
+
+VXN-RAMNet is one component in the broader VisionX concept.
+
+The current research core does **not** itself implement:
+
+- full wearable sensor fusion;
+- complete Android/mobile inference parity;
+- physical turn-by-turn guidance;
+- TTS/bone-conduction control policy;
+- validated IMU/ToF fusion;
+- arbitrary indoor/outdoor graph navigation;
+- safety-certified assistive behavior.
+
+Those belong to the target VisionX system and should remain explicitly separated from this repository’s implemented evidence.
+
+---
+
+## Important Notes
+
+- Branch A/B identify experimental branch order; they do not inherently mean “left” or “right.”
+- Enrollment is required before recognition.
+- “No GPS input” does not mean “no prior route knowledge.”
+- Desktop/cache timings do not transfer directly to mobile/wearable latency.
+- Synthetic/vector stress cases test mechanism behavior, not camera-route generalization.
+- Strong code quality is not the same as strong model validity.
+
+---
+
+## License
+
+Released under the **MIT License**. See `LICENSE` for details.
